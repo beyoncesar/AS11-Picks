@@ -3,189 +3,258 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>All Stars 11 — Tournament Picks</title>
+<title>All Stars 11 Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a18;min-height:100vh}
-.app{max-width:480px;margin:0 auto;padding:1rem}
-.screen{display:none}.screen.active{display:block}
-.btn{display:block;width:100%;padding:12px 16px;border-radius:8px;border:0.5px solid #c0bfb8;background:#fff;color:#1a1a18;font-size:15px;cursor:pointer;text-align:center;margin-bottom:10px;font-family:inherit}
-.btn:hover{background:#f0efe9}.btn:active{transform:scale(0.98)}
-.btn-primary{background:#D4537E;border-color:#993556;color:#fff}.btn-primary:hover{background:#993556}
-.btn-green{background:#639922;border-color:#3B6D11;color:#fff}.btn-green:hover{background:#3B6D11}
-.btn-ghost{background:transparent;border-color:#dddcd4;color:#888780;font-size:13px;padding:8px}
-.btn-ghost:hover{background:#f0efe9}
-.btn-disabled{opacity:0.35;cursor:not-allowed;pointer-events:none}
-.card{background:#fff;border:0.5px solid #dddcd4;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1rem}
-.tag{font-size:11px;padding:2px 8px;border-radius:6px;display:inline-block}
-.tag-pink{background:#FBEAF0;color:#72243E}.tag-orange{background:#FAEEDA;color:#854F0B}.tag-purple{background:#EEEDFE;color:#3C3489}
-.tag-green{background:#EAF3DE;color:#27500A}.tag-gold{background:#FAEEDA;color:#633806}.tag-blue{background:#E6F1FB;color:#0C447C}
-.queen-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid #dddcd4}
-.queen-row:last-child{border-bottom:none}
-.queen-name{flex:1;font-size:14px;color:#1a1a18}
-.pick-btn{padding:5px 12px;border-radius:8px;border:0.5px solid #dddcd4;background:#fff;font-size:12px;cursor:pointer;color:#888780;font-family:inherit}
-.pick-btn:hover{background:#f0efe9}
-.pick-btn.sel{background:#EAF3DE;border-color:#639922;color:#27500A;font-weight:500}
-.pick-btn.sel-w{background:#FAEEDA;border-color:#BA7517;color:#633806;font-weight:500}
-.pick-btn.locked{opacity:0.4;pointer-events:none}
-.step-dots{display:flex;gap:6px;margin-bottom:1.5rem}
-.dot{height:4px;border-radius:2px;flex:1;background:#dddcd4}
-.dot.done{background:#D4537E}.dot.active{background:#D4537E;opacity:0.5}
-.notice{font-size:13px;color:#888780;background:#f0efe9;border-radius:8px;padding:0.75rem 1rem;margin-bottom:1rem;line-height:1.6}
-.warning{font-size:13px;color:#633806;background:#FAEEDA;border-radius:8px;padding:8px 12px;margin-bottom:10px;line-height:1.5}
-.section-title{font-size:13px;font-weight:500;color:#1a1a18;margin:1rem 0 3px}
-.section-hint{font-size:12px;color:#888780;margin-bottom:8px}
-.rule-lang{font-size:11px;font-weight:500;color:#b4b2a9;letter-spacing:0.05em;margin-bottom:5px;margin-top:1.25rem}
-.rule-title{font-size:15px;font-weight:500;color:#1a1a18;margin-bottom:3px}
-.rule-body{font-size:13px;color:#888780;line-height:1.65}
-.rule-body li{margin-left:1.1rem;margin-bottom:3px}
-.divider{height:0.5px;background:#dddcd4;margin:1.25rem 0}
-.ep-tab{padding:5px 12px;border-radius:8px;border:0.5px solid #dddcd4;background:#fff;font-size:12px;cursor:pointer;color:#888780;font-family:inherit}
-.ep-tab.active{background:#f0efe9;border-color:#888780;color:#1a1a18;font-weight:500}
-.player-row{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:0.5px solid #dddcd4;border-radius:8px;cursor:pointer;margin-bottom:6px;background:#fff}
-.player-row:hover{background:#f0efe9}
-.score-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1.25rem}
-.score-card{background:#f0efe9;border-radius:8px;padding:0.75rem;text-align:center}
-.pts-pill{font-size:11px;padding:2px 8px;border-radius:6px;background:#f0efe9;color:#888780;margin-left:4px}
-.pts-pill.hit{background:#EAF3DE;color:#27500A}
-.week-banner{background:#f0efe9;border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:1rem;border-left:3px solid #D4537E}
-input{width:100%;padding:10px 14px;border-radius:8px;border:0.5px solid #c0bfb8;background:#fff;color:#1a1a18;font-size:15px;font-family:inherit;margin-bottom:10px}
-input:focus{outline:none;border-color:#888780}
-.err{font-size:13px;color:#A32D2D;margin-bottom:8px;min-height:18px}
-.saving{font-size:12px;color:#888780;text-align:center;padding:4px;min-height:20px}
-@media(prefers-color-scheme:dark){
-  body{background:#1a1a18;color:#f0efe9}
-  .btn{background:#2c2c2a;border-color:#444441;color:#f0efe9}.btn:hover{background:#3a3a38}
-  .btn-primary{background:#D4537E;color:#fff}.btn-primary:hover{background:#993556}
-  .btn-green{background:#639922;color:#fff}.btn-green:hover{background:#3B6D11}
-  .btn-ghost{background:transparent;border-color:#444441;color:#888780}.btn-ghost:hover{background:#2c2c2a}
-  .card{background:#2c2c2a;border-color:#444441}
-  .notice{background:#2c2c2a;color:#b4b2a9}
-  .queen-row{border-color:#444441}
-  .queen-name{color:#f0efe9}
-  .pick-btn{background:#2c2c2a;border-color:#444441;color:#888780}.pick-btn:hover{background:#3a3a38}
-  .dot{background:#444441}
-  .player-row{background:#2c2c2a;border-color:#444441}.player-row:hover{background:#3a3a38}
-  .score-card{background:#2c2c2a}
-  .week-banner{background:#2c2c2a}
-  .divider{background:#444441}
-  .section-title{color:#f0efe9}
-  .rule-title{color:#f0efe9}
-  input{background:#2c2c2a;border-color:#444441;color:#f0efe9}
-  .ep-tab{background:#2c2c2a;border-color:#444441;color:#888780}.ep-tab.active{background:#3a3a38;border-color:#888780;color:#f0efe9}
+:root{
+  --hot:#FF2D6B;--gold:#FFD700;--cyan:#00F5FF;--lime:#AAFF00;--purple:#9B5FFF;
+  --bg:#0A0A0A;--bg2:#141414;--bg3:#1E1E1E;--text:#FFFFFF;--muted:#888;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(155,95,255,0.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(255,45,107,0.08) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+.app{max-width:480px;margin:0 auto;padding:1rem;position:relative;z-index:1}
+.screen{display:none}.screen.active{display:block}
+
+/* HEADER LOGO */
+.logo{text-align:center;padding:2rem 0 1rem}
+.logo-main{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:4px;line-height:1;background:linear-gradient(135deg,var(--hot),var(--gold),var(--cyan),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:12px;letter-spacing:6px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:14px 20px;border-radius:3px;border:none;font-size:15px;font-weight:700;cursor:pointer;text-align:center;margin-bottom:10px;font-family:'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all 0.15s;position:relative;overflow:hidden}
+.btn:active{transform:scale(0.97)}
+.btn-primary{background:var(--hot);color:#fff}
+.btn-primary:hover{background:#ff4d83}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:#ffe033}
+.btn-cyan{background:var(--cyan);color:#000}
+.btn-cyan:hover{background:#33f7ff}
+.btn-lime{background:var(--lime);color:#000}
+.btn-lime:hover{background:#bbff33}
+.btn-ghost{background:transparent;border:1.5px solid #333;color:var(--muted);font-size:13px;padding:10px;letter-spacing:0.5px}
+.btn-ghost:hover{border-color:#555;color:#ccc}
+.btn-disabled{opacity:0.3;cursor:not-allowed;pointer-events:none}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid #222;border-radius:4px;padding:1rem 1.25rem;margin-bottom:1rem;position:relative}
+.card-accent{border-left:3px solid var(--hot)}
+.card-gold{border-left:3px solid var(--gold)}
+.card-cyan{border-left:3px solid var(--cyan)}
+.card-lime{border-left:3px solid var(--lime)}
+.card-purple{border-left:3px solid var(--purple)}
+
+/* TAGS */
+.tag{font-size:10px;padding:3px 8px;border-radius:2px;display:inline-block;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.tag-orange{background:#FF6B00;color:#fff}
+.tag-pink{background:var(--hot);color:#fff}
+.tag-purple{background:var(--purple);color:#fff}
+.tag-green{background:var(--lime);color:#000}
+.tag-gold{background:var(--gold);color:#000}
+.tag-cyan{background:var(--cyan);color:#000}
+.tag-blue{background:#4488FF;color:#fff}
+.tag-semi{background:var(--purple);color:#fff}
+
+/* QUEEN ROWS */
+.queen-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1a1a1a}
+.queen-row:last-child{border-bottom:none}
+.queen-name{flex:1;font-size:14px;color:var(--text);font-weight:500}
+.pick-btn{padding:6px 14px;border-radius:2px;border:1.5px solid #333;background:transparent;font-size:11px;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:all 0.12s}
+.pick-btn:hover{border-color:#555;color:#ccc}
+.pick-btn.sel{background:var(--lime);border-color:var(--lime);color:#000}
+.pick-btn.sel-w{background:var(--gold);border-color:var(--gold);color:#000}
+.pick-btn.locked{opacity:0.35;pointer-events:none}
+
+/* STEP DOTS */
+.step-dots{display:flex;gap:6px;margin-bottom:1.5rem}
+.dot{height:3px;border-radius:2px;flex:1;background:#222}
+.dot.done{background:var(--hot)}.dot.active{background:var(--hot);opacity:0.5}
+
+/* NOTICE / WARNING */
+.notice{font-size:13px;color:var(--muted);background:var(--bg3);border-radius:3px;padding:0.75rem 1rem;margin-bottom:1rem;line-height:1.6;border:1px solid #222}
+.warning{font-size:13px;color:var(--gold);background:rgba(255,215,0,0.08);border-radius:3px;padding:10px 14px;margin-bottom:12px;border:1px solid rgba(255,215,0,0.2)}
+
+/* SECTION LABELS */
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--text);margin:1rem 0 3px}
+.section-hint{font-size:12px;color:var(--muted);margin-bottom:10px}
+
+/* RULE BLOCKS */
+.rule-lang{font-size:10px;font-weight:700;color:var(--hot);letter-spacing:4px;text-transform:uppercase;margin-bottom:6px;margin-top:1.5rem}
+.rule-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:var(--text);margin-bottom:4px}
+.rule-body{font-size:13px;color:var(--muted);line-height:1.7}
+.rule-body li{margin-left:1.2rem;margin-bottom:4px}
+.rule-body strong{color:var(--text)}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#333,transparent);margin:1.5rem 0}
+
+/* PLAYER ROWS */
+.player-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid #222;border-radius:3px;cursor:pointer;margin-bottom:8px;background:var(--bg2);transition:all 0.12s}
+.player-row:hover{border-color:#444;background:var(--bg3)}
+
+/* SCORES */
+.score-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:1.25rem}
+.score-card{background:var(--bg2);border:1px solid #222;border-radius:3px;padding:0.75rem;text-align:center}
+.score-val{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;line-height:1}
+.score-lbl{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.score-sub{font-size:10px;color:#444;margin-top:1px}
+
+/* EP TABS */
+.ep-tab{padding:6px 14px;border-radius:2px;border:1.5px solid #333;background:transparent;font-size:11px;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.ep-tab.active{background:var(--hot);border-color:var(--hot);color:#fff}
+
+/* WEEK BANNER */
+.week-banner{background:var(--bg3);border-radius:3px;padding:1rem 1.25rem;margin-bottom:1rem;border-left:3px solid var(--hot)}
+
+/* INPUT */
+input{width:100%;padding:12px 16px;border-radius:3px;border:1.5px solid #333;background:var(--bg2);color:var(--text);font-size:16px;font-family:'DM Sans',sans-serif;margin-bottom:10px;transition:border-color 0.15s}
+input:focus{outline:none;border-color:var(--hot)}
+input::placeholder{color:#444}
+
+/* ERR */
+.err{font-size:13px;color:var(--hot);margin-bottom:8px;min-height:18px}
+.saving{font-size:12px;color:var(--muted);text-align:center;padding:4px;min-height:20px}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;padding:10px 0;border-bottom:1px solid #1a1a1a;gap:10px}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#333;min-width:28px}
+.lb-rank.top{color:var(--gold)}
+.lb-name{flex:1;font-size:14px;font-weight:700}
+.lb-pts{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px}
+.lb-sub-pts{font-size:11px;color:var(--muted)}
+
+/* PTS PILL */
+.pts-pill{font-size:10px;padding:2px 8px;border-radius:2px;background:#1a1a1a;color:var(--muted);margin-left:6px;font-weight:700;letter-spacing:1px}
+.pts-pill.hit{background:rgba(170,255,0,0.15);color:var(--lime)}
+
+/* EP PROGRESS */
+.ep-progress{display:flex;gap:4px;margin-bottom:1.25rem}
+.ep-dot{height:4px;border-radius:2px;flex:1;background:#222}
+.ep-dot.done{background:var(--hot)}
+.ep-dot.active{background:var(--hot);opacity:0.6}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 2s infinite;margin-right:4px}
 </style>
 </head>
 <body>
 <div class="app">
 
+<!-- HOME -->
 <div class="screen active" id="s-home">
-  <div style="padding:2rem 0 1rem;text-align:center">
-    <div style="font-size:28px;font-weight:500;margin-bottom:6px">All Stars 11</div>
-    <div style="font-size:14px;color:#888780;margin-bottom:2rem">Tournament picks · 2026</div>
-    <button class="btn btn-primary" style="font-size:16px;padding:14px" onclick="go('s-name')">Get started</button>
-    <button class="btn" onclick="go('s-returning')">I already joined</button>
-    <button class="btn btn-ghost" onclick="go('s-leaderboard')">View leaderboard</button>
-    <button class="btn btn-ghost" onclick="go('s-commissioner')">Commissioner</button>
+  <div class="logo">
+    <div class="logo-main">All Stars 11</div>
+    <div class="logo-sub">Tournament of Champions · 2026</div>
   </div>
-  <div class="notice" id="home-status" style="text-align:center">Connecting...</div>
+  <div class="notice" id="home-status" style="text-align:center;margin-bottom:1.5rem"><span class="live-dot"></span>Connecting...</div>
+  <button class="btn btn-primary" onclick="go('s-name')">Get started</button>
+  <button class="btn btn-gold" onclick="go('s-returning')">I already joined</button>
+  <button class="btn btn-cyan" onclick="go('s-leaderboard')">Leaderboard</button>
+  <button class="btn btn-ghost" onclick="go('s-commissioner')">Commissioner</button>
 </div>
 
+<!-- NAME -->
 <div class="screen" id="s-name">
   <div class="step-dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-  <div style="font-size:22px;font-weight:500;margin-bottom:6px">What's your name?</div>
-  <div style="font-size:14px;color:#888780;margin-bottom:1.5rem">This is how you'll appear on the leaderboard</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:6px">What's your name?</div>
+  <div style="font-size:14px;color:var(--muted);margin-bottom:1.5rem">This is how you'll appear on the leaderboard, hunty</div>
   <input id="inp-name" placeholder="Your name" autocomplete="off"/>
   <div class="err" id="name-err"></div>
   <button class="btn btn-primary" onclick="submitName()">Continue →</button>
   <button class="btn btn-ghost" onclick="go('s-home')">← Back</button>
 </div>
 
+<!-- RULES -->
 <div class="screen" id="s-rules">
   <div class="step-dots"><div class="dot done"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
-  <div style="font-size:22px;font-weight:500;margin-bottom:0.25rem">How it works</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:0.25rem">How it works</div>
+
   <div class="rule-lang">English</div>
-  <div class="rule-title">Season predictions <span style="font-size:12px;font-weight:400;color:#888780">(locked forever once saved)</span></div>
+  <div class="rule-title">Season predictions <span style="font-size:12px;font-weight:400;color:var(--muted);font-family:'DM Sans',sans-serif">(locked forever once saved)</span></div>
   <div class="rule-body"><ul>
     <li>Pick 2 queens to advance from each of the 3 brackets → <strong>2 pts</strong> each correct</li>
     <li>Pick your overall top 2 finishers (any queen) → <strong>3 pts</strong> each correct</li>
     <li>Pick the overall season winner → <strong>5 pts</strong> if correct</li>
   </ul></div>
-  <div class="rule-title" style="margin-top:10px">Weekly picks <span style="font-size:12px;font-weight:400;color:#888780">(before each episode airs)</span></div>
+  <div class="rule-title" style="margin-top:12px">Weekly picks</div>
   <div class="rule-body"><ul>
     <li>Episode winner → <strong>2 pts</strong></li>
-    <li>Top 2 → <strong>1 pt</strong> each</li>
-    <li>Bottom 2 → <strong>1 pt</strong> each</li>
+    <li>Top 2 → <strong>1 pt</strong> each · Bottom 2 → <strong>1 pt</strong> each</li>
   </ul></div>
-  <div class="notice" style="margin-top:0.75rem">Week 1 (May 8) airs 2 episodes at once — you'll pick for both before saving.</div>
+  <div class="notice" style="margin-top:0.75rem">Week 1 (May 8) airs 2 episodes — you'll pick for each one separately.</div>
+
   <div class="divider"></div>
+
   <div class="rule-lang">Español</div>
-  <div class="rule-title">Predicciones de temporada <span style="font-size:12px;font-weight:400;color:#888780">(se bloquean al guardar)</span></div>
+  <div class="rule-title">Predicciones de temporada</div>
   <div class="rule-body"><ul>
-    <li>Elige 2 reinas que avanzan de cada uno de los 3 grupos → <strong>2 pts</strong> por acierto</li>
-    <li>Elige tu top 2 general (cualquier reina) → <strong>3 pts</strong> por acierto</li>
-    <li>Elige la ganadora de la temporada → <strong>5 pts</strong> si aciertas</li>
+    <li>Elige 2 reinas de cada grupo → <strong>2 pts</strong> por acierto</li>
+    <li>Top 2 general → <strong>3 pts</strong> por acierto · Ganadora → <strong>5 pts</strong></li>
   </ul></div>
-  <div class="rule-title" style="margin-top:10px">Picks semanales</div>
+  <div class="rule-title" style="margin-top:12px">Picks semanales</div>
   <div class="rule-body"><ul>
     <li>Ganadora del episodio → <strong>2 pts</strong></li>
-    <li>Top 2 → <strong>1 pt</strong> cada una</li>
-    <li>Bottom 2 → <strong>1 pt</strong> cada una</li>
+    <li>Top 2 → <strong>1 pt</strong> cada una · Bottom 2 → <strong>1 pt</strong> cada una</li>
   </ul></div>
+
   <div class="divider"></div>
+
   <div class="rule-lang">Català</div>
-  <div class="rule-title">Prediccions de temporada <span style="font-size:12px;font-weight:400;color:#888780">(es bloquegen en guardar)</span></div>
+  <div class="rule-title">Prediccions de temporada</div>
   <div class="rule-body"><ul>
-    <li>Tria 2 reines que avancen de cada un dels 3 grups → <strong>2 pts</strong> per encert</li>
-    <li>Tria el teu top 2 general (qualsevol reina) → <strong>3 pts</strong> per encert</li>
-    <li>Tria la guanyadora de la temporada → <strong>5 pts</strong> si encertes</li>
+    <li>Tria 2 reines de cada grup → <strong>2 pts</strong> per encert</li>
+    <li>Top 2 general → <strong>3 pts</strong> per encert · Guanyadora → <strong>5 pts</strong></li>
   </ul></div>
-  <div class="rule-title" style="margin-top:10px">Seleccions setmanals</div>
+  <div class="rule-title" style="margin-top:12px">Seleccions setmanals</div>
   <div class="rule-body"><ul>
     <li>Guanyadora de l'episodi → <strong>2 pts</strong></li>
-    <li>Top 2 → <strong>1 pt</strong> cada una</li>
-    <li>Bottom 2 → <strong>1 pt</strong> cada una</li>
+    <li>Top 2 → <strong>1 pt</strong> cada una · Bottom 2 → <strong>1 pt</strong> cada una</li>
   </ul></div>
+
   <div style="margin-top:1.5rem">
     <button class="btn btn-primary" onclick="go('s-season')">Make my season predictions →</button>
   </div>
 </div>
 
+<!-- SEASON -->
 <div class="screen" id="s-season">
   <div class="step-dots"><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div><div class="dot"></div></div>
-  <div style="font-size:22px;font-weight:500;margin-bottom:4px">Season predictions</div>
-  <div style="font-size:13px;color:#888780;margin-bottom:1.25rem">Locked forever once saved — choose carefully</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:4px">Season predictions</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:1.25rem">Locked forever once saved — no take-backs</div>
   <div id="season-content"></div>
 </div>
 
+<!-- WEEKLY INTRO -->
 <div class="screen" id="s-weekly-intro">
   <div class="step-dots"><div class="dot done"></div><div class="dot done"></div><div class="dot done"></div><div class="dot active"></div></div>
-  <div style="font-size:22px;font-weight:500;margin-bottom:1rem">Weekly picks</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:1rem">Weekly picks</div>
   <div id="weekly-intro-content"></div>
-  <button class="btn btn-primary" id="weekly-intro-next" onclick="go('s-weekly-form')">Choose my picks →</button>
+  <button class="btn btn-primary" id="weekly-intro-next" onclick="startWeeklyEps()">Let's go →</button>
 </div>
 
-<div class="screen" id="s-weekly-form">
-  <div style="font-size:22px;font-weight:500;margin-bottom:4px" id="wf-title">Weekly picks</div>
-  <div style="font-size:13px;color:#888780;margin-bottom:1rem" id="wf-sub"></div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem" id="wf-ep-tabs"></div>
-  <div id="wf-form"></div>
-  <button class="btn btn-green" onclick="saveWeeklyForm()">Save selections</button>
-  <div class="saving" id="wf-saving"></div>
+<!-- WEEKLY EPISODE FORM (one ep at a time) -->
+<div class="screen" id="s-weekly-ep">
+  <div id="wep-header"></div>
+  <div id="wep-form"></div>
+  <button class="btn btn-gold" id="wep-save-btn" onclick="saveEpAndAdvance()">Save episode picks →</button>
+  <div class="saving" id="wep-saving"></div>
   <button class="btn btn-ghost" onclick="go('s-home')">← Back to home</button>
 </div>
 
+<!-- RETURNING -->
 <div class="screen" id="s-returning">
-  <div style="font-size:22px;font-weight:500;margin-bottom:6px">Welcome back!</div>
-  <div style="font-size:14px;color:#888780;margin-bottom:1.25rem">Who are you entering as this week?</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:6px">Welcome back!</div>
+  <div style="font-size:14px;color:var(--muted);margin-bottom:1.25rem">Who are you this week?</div>
   <div id="returning-list"></div>
   <button class="btn btn-ghost" style="margin-top:0.5rem" onclick="go('s-home')">← Back</button>
 </div>
 
+<!-- DASHBOARD -->
 <div class="screen" id="s-dashboard">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-    <div style="font-size:20px;font-weight:500" id="dash-name"></div>
-    <button class="btn btn-ghost" style="width:auto;margin:0;padding:4px 10px" onclick="go('s-returning')">Switch</button>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px" id="dash-name"></div>
+    <button class="btn-ghost btn" style="width:auto;margin:0;padding:6px 12px" onclick="go('s-returning')">Switch</button>
   </div>
   <div class="score-grid" id="dash-scores"></div>
   <div id="dash-open-eps"></div>
@@ -193,25 +262,29 @@ input:focus{outline:none;border-color:#888780}
   <button class="btn btn-ghost" onclick="go('s-leaderboard')" style="margin-top:0.5rem">View leaderboard</button>
 </div>
 
+<!-- LEADERBOARD -->
 <div class="screen" id="s-leaderboard">
-  <div style="font-size:22px;font-weight:500;margin-bottom:0.25rem">Leaderboard</div>
-  <div style="font-size:13px;color:#888780;margin-bottom:1.25rem" id="lb-sub"></div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:3px;margin-bottom:4px;background:linear-gradient(135deg,var(--gold),var(--hot));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Leaderboard</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:1.25rem;letter-spacing:2px;text-transform:uppercase" id="lb-sub"></div>
   <div class="card" id="lb-rows"></div>
   <button class="btn btn-ghost" onclick="go('s-home')" style="margin-top:0.5rem">← Home</button>
 </div>
 
+<!-- COMMISSIONER -->
 <div class="screen" id="s-commissioner">
-  <div style="font-size:22px;font-weight:500;margin-bottom:4px">Commissioner</div>
-  <div style="font-size:13px;color:#888780;margin-bottom:1rem">Enter actual results after each episode airs</div>
+  <div style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;margin-bottom:4px">Commissioner</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:1rem">Enter results after each episode airs</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem" id="comm-tabs"></div>
   <div id="comm-content"></div>
+  <div class="divider"></div>
+  <button class="btn btn-ghost" style="border-color:var(--hot);color:var(--hot)" onclick="resetAllData()">⚠ Reset all data</button>
   <button class="btn btn-ghost" onclick="go('s-home')" style="margin-top:0.5rem">← Home</button>
 </div>
 
 </div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import{getDatabase,ref,set,onValue,update}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import{getDatabase,ref,set,onValue,update,remove}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig={
   apiKey:"AIzaSyCwLmykcHPaYn0oVC_9fz6WS1Kao0a8TPg",
@@ -235,18 +308,21 @@ const EP_BR={};
 Object.entries(BR).forEach(([b,d])=>d.eps.forEach(e=>{EP_BR[e]=b}));
 for(let e=10;e<=12;e++)EP_BR[e]='semi';
 const WEEKS=[
-  {label:'Week 1 (May 8)',eps:[1,2]},{label:'Week 2',eps:[3]},{label:'Week 3',eps:[4]},
+  {label:'Week 1 — May 8',eps:[1,2]},{label:'Week 2',eps:[3]},{label:'Week 3',eps:[4]},
   {label:'Week 4',eps:[5]},{label:'Week 5',eps:[6]},{label:'Week 6',eps:[7]},
   {label:'Week 7',eps:[8]},{label:'Week 8',eps:[9]},{label:'Week 9',eps:[10]},
   {label:'Week 10',eps:[11]},{label:'Week 11',eps:[12]}
 ];
+const BR_COLOR={orange:'tag-orange',pink:'tag-pink',purple:'tag-purple',semi:'tag-semi'};
+const CARD_COLOR={orange:'card-accent',pink:'card-accent',purple:'card-purple',semi:'card-cyan'};
 
 let S={players:{},season:{},weekly:{},results:{},scores:{}};
-let ME=null,activeWfEp=1,commEp=1;
+let ME=null,weeklyEpQueue=[],weeklyEpIdx=0,commEp=1;
 
 onValue(ref(db,'as11'),snap=>{
   const v=snap.val();
   if(v){S.players=v.players||{};S.season=v.season||{};S.weekly=v.weekly||{};S.results=v.results||{};S.scores=v.scores||{};}
+  else{S={players:{},season:{},weekly:{},results:{},scores:{}};}
   refreshHome();
   const cur=document.querySelector('.screen.active')?.id;
   if(cur==='s-leaderboard')renderLeaderboard();
@@ -254,10 +330,11 @@ onValue(ref(db,'as11'),snap=>{
   if(cur==='s-dashboard')renderDashboard();
   if(cur==='s-commissioner')renderCommissioner();
   if(cur==='s-season')renderSeasonScreen();
+  if(cur==='s-weekly-ep')renderWepForm();
 });
 
 const fbSet=(path,data)=>set(ref(db,'as11/'+path),data);
-const fbUpdate=updates=>{const p={};Object.entries(updates).forEach(([k,v])=>{p['as11/'+k]=v;});return update(ref(db),p);};
+const fbUpdate=u=>{const p={};Object.entries(u).forEach(([k,v])=>{p['as11/'+k]=v;});return update(ref(db),p);};
 const clone=x=>JSON.parse(JSON.stringify(x));
 
 function go(scr){
@@ -269,7 +346,7 @@ function go(scr){
   if(scr==='s-home')refreshHome();
   if(scr==='s-season')renderSeasonScreen();
   if(scr==='s-weekly-intro')renderWeeklyIntro();
-  if(scr==='s-weekly-form')renderWeeklyForm();
+  if(scr==='s-weekly-ep')renderWepForm();
   if(scr==='s-dashboard')renderDashboard();
 }
 window.go=go;
@@ -278,14 +355,14 @@ function refreshHome(){
   const pc=Object.keys(S.players).length;
   const rc=Object.keys(S.results).filter(e=>e!=='season'&&epHasResults(+e)).length;
   const el=document.getElementById('home-status');
-  if(el)el.textContent=pc?`${pc} players · ${rc} episodes scored`:'Be the first to join!';
+  if(el)el.innerHTML=`<span class="live-dot"></span>${pc?`${pc} players · ${rc} episodes scored`:'Be the first to join!'}`;
 }
 
 window.submitName=async()=>{
   const name=document.getElementById('inp-name').value.trim();
   const err=document.getElementById('name-err');
-  if(!name){err.textContent='Please enter your name';return;}
-  if(S.players[name]){err.textContent='Name taken — use "I already joined" on the home screen';return;}
+  if(!name){err.textContent='Enter your name';return;}
+  if(S.players[name]){err.textContent='Name taken — tap "I already joined" on the home screen';return;}
   ME=name;
   await fbUpdate({[`players/${name}`]:{joined:Date.now()},[`scores/${name}`]:{season:0,weekly:0,total:0}});
   err.textContent='';document.getElementById('inp-name').value='';
@@ -298,10 +375,10 @@ function renderReturning(){
   if(!names.length){div.innerHTML='<div class="notice">No players yet — use Get started on the home screen</div>';return;}
   const open=getOpenEps();
   div.innerHTML=names.map(n=>`<div class="player-row" onclick="selPlayer('${n.replace(/'/g,"\\'")}')">
-    <span style="font-size:15px;font-weight:500">${n}</span>
+    <span style="font-size:16px;font-weight:700">${n}</span>
     <span style="display:flex;align-items:center;gap:8px">
       ${open.length?'<span class="tag tag-green">picks open</span>':''}
-      <span style="font-size:13px;color:#888780">${(S.scores[n]||{total:0}).total||0} pts</span>
+      <span style="font-family:\'Bebas Neue\',sans-serif;font-size:22px;color:var(--gold)">${(S.scores[n]||{total:0}).total||0}</span>
     </span>
   </div>`).join('');
 }
@@ -315,57 +392,59 @@ function getOpenEps(){
 }
 function epHasResults(ep){const r=S.results[ep]||{};return!!(r.winner||(r.top||[]).length||(r.bottom||[]).length);}
 function getQueensForEp(ep){if(ep>=10)return ALL_Q;return BR[EP_BR[ep]]?.queens||ALL_Q;}
+function getBrKey(ep){if(ep>=10)return'semi';return EP_BR[ep]||'orange';}
 function getBrLabel(ep){if(ep>=10)return'Semis/Finale';return BR[EP_BR[ep]]?.label||'';}
-function getBrTag(ep){if(ep>=10)return'blue';return EP_BR[ep]||'blue';}
 
+// SEASON
 function renderSeasonScreen(){
   const sp=S.season[ME]||{adv:{},top2:[],winner:null,locked:false};
   const div=document.getElementById('season-content');
   if(sp.locked){
-    div.innerHTML=`<div class="notice">Season predictions locked in. Good luck, ${ME}!</div>
+    div.innerHTML=`<div class="notice">Season predictions locked. No take-backs — you chose your queens, now root for them!</div>
       <button class="btn btn-primary" onclick="go('s-weekly-intro')">Make my weekly picks →</button>`;return;
   }
-  let html=`<div class="warning">These lock permanently when you save — you cannot change them after.</div>`;
+  let html=`<div class="warning">These lock permanently when you save. Choose wisely.</div>`;
   Object.entries(BR).forEach(([b,data])=>{
     const picks=(sp.adv&&sp.adv[b])||[];
-    html+=`<div class="section-title"><span class="tag tag-${b}">${data.label}</span> &nbsp;Pick 2 to advance <span class="tag tag-green" style="font-size:10px">2 pts each</span></div>
-      <div class="section-hint">${picks.length}/2 selected</div><div class="card" style="padding:0.75rem 1rem">`;
+    html+=`<div class="section-title"><span class="tag tag-${b==='orange'?'orange':b==='pink'?'pink':'purple'}" style="margin-right:8px">${data.label}</span>Pick 2 to advance <span class="tag tag-green" style="font-size:10px">2 pts each</span></div>
+      <div class="section-hint">${picks.length}/2 selected</div>
+      <div class="card ${b==='orange'?'card-accent':b==='pink'?'card-accent':'card-purple'}" style="padding:0.75rem 1rem">`;
     html+=data.queens.map(q=>`<div class="queen-row"><span class="queen-name">${q}</span>
       <button class="pick-btn${picks.includes(q)?' sel':''}" onclick="tAdv('${b}','${q.replace(/'/g,"\\'")}')">
-        ${picks.includes(q)?'✓ advancing':'Pick'}</button></div>`).join('');
+        ${picks.includes(q)?'✓ In':'Pick'}</button></div>`).join('');
     html+=`</div>`;
   });
   const top2=sp.top2||[];
-  html+=`<div class="section-title">Overall top 2 <span class="tag tag-blue" style="font-size:10px">3 pts each</span></div>
+  html+=`<div class="section-title">Overall top 2 <span class="tag tag-cyan" style="font-size:10px">3 pts each</span></div>
     <div class="section-hint">Any 2 queens from the full cast · ${top2.length}/2 selected</div>
-    <div class="card" style="padding:0.75rem 1rem">`;
+    <div class="card card-cyan" style="padding:0.75rem 1rem">`;
   html+=ALL_Q.map(q=>{
     const b=Object.entries(BR).find(([,d])=>d.queens.includes(q))?.[0]||'orange';
-    return`<div class="queen-row"><span class="queen-name">${q} <span class="tag tag-${b}" style="font-size:10px">${BR[b].label}</span></span>
+    return`<div class="queen-row"><span class="queen-name">${q} <span class="tag tag-${b==='orange'?'orange':b==='pink'?'pink':'purple'}" style="font-size:9px">${BR[b].label}</span></span>
       <button class="pick-btn${top2.includes(q)?' sel':''}" onclick="tTop2('${q.replace(/'/g,"\\'")}')">
-        ${top2.includes(q)?'✓ top 2':'Pick'}</button></div>`;}).join('');
+        ${top2.includes(q)?'✓ Top 2':'Pick'}</button></div>`;}).join('');
   html+=`</div><div class="section-title">Overall winner <span class="tag tag-gold" style="font-size:10px">5 pts</span></div>
-    <div class="section-hint">Pick 1 queen</div><div class="card" style="padding:0.75rem 1rem">`;
+    <div class="section-hint">Pick 1 queen — the one taking home $200k</div>
+    <div class="card card-gold" style="padding:0.75rem 1rem">`;
   html+=ALL_Q.map(q=>{
     const b=Object.entries(BR).find(([,d])=>d.queens.includes(q))?.[0]||'orange';
-    return`<div class="queen-row"><span class="queen-name">${q} <span class="tag tag-${b}" style="font-size:10px">${BR[b].label}</span></span>
+    return`<div class="queen-row"><span class="queen-name">${q} <span class="tag tag-${b==='orange'?'orange':b==='pink'?'pink':'purple'}" style="font-size:9px">${BR[b].label}</span></span>
       <button class="pick-btn${sp.winner===q?' sel-w':''}" onclick="pWin('${q.replace(/'/g,"\\'")}')">
-        ${sp.winner===q?'★ winner':'Pick'}</button></div>`;}).join('');
+        ${sp.winner===q?'★ Winner':'Pick'}</button></div>`;}).join('');
   html+=`</div>`;
   const totalAdv=Object.values(sp.adv||{}).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
   const ready=totalAdv===6&&top2.length===2&&sp.winner;
-  html+=`<button class="btn btn-green${ready?'':' btn-disabled'}" onclick="lockSeason()">Save season predictions →</button>`;
+  html+=`<button class="btn btn-gold${ready?'':' btn-disabled'}" onclick="lockSeason()">Lock in my predictions →</button>`;
   if(!ready){
-    const m=[];if(totalAdv<6)m.push(`${totalAdv}/6 bracket picks`);if(top2.length<2)m.push(`${top2.length}/2 top 2`);if(!sp.winner)m.push('no winner yet');
-    html+=`<p style="font-size:12px;color:#888780;margin-top:4px;margin-bottom:1rem">Still needed: ${m.join(' · ')}</p>`;
+    const m=[];if(totalAdv<6)m.push(`${totalAdv}/6 bracket picks`);if(top2.length<2)m.push(`${top2.length}/2 top 2`);if(!sp.winner)m.push('no winner');
+    html+=`<p style="font-size:12px;color:var(--muted);margin-top:6px;margin-bottom:1rem">Still needed: ${m.join(' · ')}</p>`;
   }
   div.innerHTML=html;
 }
 
 window.tAdv=async(b,q)=>{
   const sp=clone(S.season[ME]||{adv:{},top2:[],winner:null,locked:false});
-  if(sp.locked)return;
-  if(!sp.adv)sp.adv={};if(!sp.adv[b])sp.adv[b]=[];
+  if(sp.locked)return;if(!sp.adv)sp.adv={};if(!sp.adv[b])sp.adv[b]=[];
   const i=sp.adv[b].indexOf(q);if(i>=0)sp.adv[b].splice(i,1);else{if(sp.adv[b].length>=2)sp.adv[b].shift();sp.adv[b].push(q);}
   await fbSet(`season/${ME}`,sp);
 };
@@ -383,63 +462,84 @@ window.lockSeason=async()=>{
   const sp=S.season[ME];if(!sp)return;
   const total=Object.values(sp.adv||{}).reduce((s,a)=>s+(Array.isArray(a)?a.length:0),0);
   if(total!==6||(sp.top2||[]).length!==2||!sp.winner)return;
-  if(!confirm('Save and lock your season predictions forever? This cannot be undone.'))return;
+  if(!confirm('Lock your season predictions forever? No changes after this.'))return;
   const up=clone(sp);up.locked=true;await fbSet(`season/${ME}`,up);go('s-weekly-intro');
 };
 
+// WEEKLY INTRO
 function renderWeeklyIntro(){
   const open=getOpenEps();
   const div=document.getElementById('weekly-intro-content');
   const btn=document.getElementById('weekly-intro-next');
-  if(!open.length){div.innerHTML=`<div class="notice">No open episodes — check back before the next one airs!</div>`;if(btn)btn.style.display='none';return;}
+  if(!open.length){
+    div.innerHTML=`<div class="notice">No open episodes right now — check back before the next one airs!</div>`;
+    if(btn)btn.style.display='none';return;
+  }
   if(btn)btn.style.display='';
   const week=WEEKS.find(w=>w.eps.some(e=>open.includes(e)));
   div.innerHTML=`<div class="week-banner">
-    <div style="font-size:15px;font-weight:500;margin-bottom:4px">${week?.label||'This week'}</div>
-    <div style="font-size:13px;color:#888780">${open.length===2?'2 episodes airing this week — you\'ll pick for both':'Episode '+open[0]+' · '+getBrLabel(open[0])+' bracket'}</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;margin-bottom:4px">${week?.label||'This week'}</div>
+    <div style="font-size:13px;color:var(--muted)">${open.length>1?`${open.length} episodes this week — you'll pick for each one separately`:'Episode '+open[0]+' · '+getBrLabel(open[0])+' bracket'}</div>
   </div>
-  <div style="font-size:14px;color:#888780;line-height:1.8;margin-bottom:1rem">
-    For each episode, pick:<br>
-    <strong style="color:#1a1a18">1 episode winner</strong> → 2 pts<br>
-    <strong style="color:#1a1a18">top 2 queens</strong> → 1 pt each<br>
-    <strong style="color:#1a1a18">bottom 2 queens</strong> → 1 pt each
+  <div style="font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:1rem">
+    For each episode pick:<br>
+    <strong style="color:var(--gold)">1 episode winner</strong> → 2 pts<br>
+    <strong style="color:var(--lime)">top 2 queens</strong> → 1 pt each<br>
+    <strong style="color:var(--text)">bottom 2 queens</strong> → 1 pt each
   </div>`;
 }
 
-function renderWeeklyForm(){
-  const open=getOpenEps();
-  if(!open.length){document.getElementById('wf-form').innerHTML='<div class="notice">No open episodes</div>';return;}
-  if(!open.includes(activeWfEp))activeWfEp=open[0];
-  document.getElementById('wf-title').textContent='Episode picks';
-  const week=WEEKS.find(w=>w.eps.some(e=>open.includes(e)));
-  document.getElementById('wf-sub').textContent=week?.label||'';
-  const tabs=document.getElementById('wf-ep-tabs');
-  tabs.innerHTML=open.length>1?open.map(ep=>`<button class="ep-tab${ep===activeWfEp?' active':''}" onclick="setWfEp(${ep})">
-    Episode ${ep} <span class="tag tag-${getBrTag(ep)}" style="margin-left:3px">${getBrLabel(ep)}</span>
-  </button>`).join(''):`<span class="tag tag-${getBrTag(open[0])}" style="font-size:13px;padding:4px 10px">${getBrLabel(open[0])} bracket · Episode ${open[0]}</span>`;
-  renderWfEpForm();
-}
-window.setWfEp=ep=>{activeWfEp=ep;document.querySelectorAll('#wf-ep-tabs .ep-tab').forEach(t=>t.classList.toggle('active',t.textContent.trim().startsWith('Episode '+ep)));renderWfEpForm();};
+// WEEKLY EP FORM (one ep at a time)
+window.startWeeklyEps=()=>{
+  weeklyEpQueue=getOpenEps();weeklyEpIdx=0;
+  if(!weeklyEpQueue.length){go('s-home');return;}
+  go('s-weekly-ep');
+};
 
-function renderWfEpForm(){
-  const ep=activeWfEp,queens=getQueensForEp(ep);
+function renderWepForm(){
+  if(!weeklyEpQueue.length||weeklyEpIdx>=weeklyEpQueue.length){go('s-home');return;}
+  const ep=weeklyEpQueue[weeklyEpIdx];
+  const total=weeklyEpQueue.length;
+  const brKey=getBrKey(ep);
+  const queens=getQueensForEp(ep);
   const wp=(S.weekly[ep]&&S.weekly[ep][ME])||{winner:null,top:[],bottom:[]};
   const locked=epHasResults(ep);
-  const mkSec=(title,hint,type,cls)=>{
-    let h=`<div class="section-title">${title}</div><div class="section-hint">${hint}</div><div class="card" style="padding:0.75rem 1rem">`;
+
+  // Progress dots
+  let dots='<div class="ep-progress">';
+  for(let i=0;i<total;i++)dots+=`<div class="ep-dot${i<weeklyEpIdx?' done':i===weeklyEpIdx?' active':''}"></div>`;
+  dots+='</div>';
+
+  document.getElementById('wep-header').innerHTML=`${dots}
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:0.5rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px">Episode ${ep} picks</div>
+      <span class="tag tag-${brKey==='orange'?'orange':brKey==='pink'?'pink':brKey==='purple'?'purple':'semi'}">${getBrLabel(ep)}</span>
+    </div>
+    ${total>1?`<div style="font-size:12px;color:var(--muted);margin-bottom:1rem;letter-spacing:1px;text-transform:uppercase">${weeklyEpIdx+1} of ${total}</div>`:''}
+    ${locked?'<div class="notice">Results are in for this episode — picks locked</div>':''}`;
+
+  const saveBtn=document.getElementById('wep-save-btn');
+  if(saveBtn){
+    saveBtn.textContent=weeklyEpIdx<total-1?`Save episode ${ep} picks →`:'Save & finish';
+    saveBtn.style.display=locked?'none':'block';
+  }
+
+  const mkSec=(title,hint,type,selCls,cardCls)=>{
+    let h=`<div class="section-title">${title}</div><div class="section-hint">${hint}</div><div class="card ${cardCls}" style="padding:0.75rem 1rem">`;
     h+=queens.map(q=>{
       const b=Object.entries(BR).find(([,d])=>d.queens.includes(q))?.[0];
       const sel=type==='winner'?wp.winner===q:(wp[type]||[]).includes(q);
-      return`<div class="queen-row"><span class="queen-name">${q}${ep>=10&&b?` <span class="tag tag-${b}" style="font-size:10px">${BR[b].label}</span>`:''}</span>
-        <button class="pick-btn${sel?' '+cls:''}${locked?' locked':''}" onclick="sWfP(${ep},'${type}','${q.replace(/'/g,"\\'")}')">
-          ${sel?(type==='winner'?'★ winner':'✓ picked'):'Pick'}</button></div>`;}).join('');
+      return`<div class="queen-row"><span class="queen-name">${q}${ep>=10&&b?` <span class="tag tag-${b}" style="font-size:9px">${BR[b].label}</span>`:''}</span>
+        <button class="pick-btn${sel?' '+selCls:''}${locked?' locked':''}" onclick="sWfP(${ep},'${type}','${q.replace(/'/g,"\\'")}')">
+          ${sel?(type==='winner'?'★ Winner':'✓ In'):'Pick'}</button></div>`;}).join('');
     return h+`</div>`;};
-  let html=locked?`<div class="notice">Results in for episode ${ep} — picks locked</div>`:'';
-  html+=mkSec('Episode winner <span class="tag tag-gold" style="margin-left:4px;font-size:10px">2 pts</span>','Pick 1 queen','winner','sel-w');
-  html+=mkSec('Top 2 <span class="tag tag-green" style="margin-left:4px;font-size:10px">1 pt each</span>','Pick 2 queens','top','sel');
-  html+=mkSec('Bottom 2 <span style="font-size:11px;padding:2px 8px;border-radius:6px;background:#f0efe9;color:#888780;margin-left:4px">1 pt each</span>','Pick 2 queens','bottom','sel');
-  document.getElementById('wf-form').innerHTML=html;
+
+  document.getElementById('wep-form').innerHTML=
+    mkSec('Episode winner <span class="tag tag-gold" style="margin-left:6px;font-size:10px">2 pts</span>','Pick 1 queen','winner','sel-w','card-gold')+
+    mkSec('Top 2 <span class="tag tag-green" style="margin-left:6px;font-size:10px">1 pt each</span>','Pick 2 queens','top','sel','card-lime')+
+    mkSec('Bottom 2 <span style="font-size:10px;padding:3px 8px;border-radius:2px;background:#1a1a1a;color:var(--muted);margin-left:6px;font-weight:700;letter-spacing:1px">1 pt each</span>','Pick 2 queens','bottom','sel','');
 }
+
 window.sWfP=async(ep,type,q)=>{
   if(epHasResults(ep))return;
   const wp=clone((S.weekly[ep]&&S.weekly[ep][ME])||{winner:null,top:[],bottom:[]});
@@ -447,61 +547,71 @@ window.sWfP=async(ep,type,q)=>{
   else{if(!wp[type])wp[type]=[];const arr=wp[type];const i=arr.indexOf(q);if(i>=0)arr.splice(i,1);else{if(arr.length>=2)arr.shift();arr.push(q);}}
   await fbSet(`weekly/${ep}/${ME}`,wp);
 };
-window.saveWeeklyForm=async()=>{
-  const s=document.getElementById('wf-saving');if(s)s.textContent='Saving...';
-  await new Promise(r=>setTimeout(r,500));
-  if(s)s.textContent='Saved!';
-  setTimeout(()=>{if(s)s.textContent='';go('s-home');},1500);
+
+window.saveEpAndAdvance=async()=>{
+  const sav=document.getElementById('wep-saving');
+  if(sav)sav.textContent='Saving...';
+  await new Promise(r=>setTimeout(r,400));
+  if(sav)sav.textContent='';
+  weeklyEpIdx++;
+  if(weeklyEpIdx>=weeklyEpQueue.length){go('s-home');}
+  else{renderWepForm();}
 };
 
+// DASHBOARD
 function renderDashboard(){
   const sc=S.scores[ME]||{season:0,weekly:0,total:0};
   document.getElementById('dash-name').textContent=ME;
   document.getElementById('dash-scores').innerHTML=`
-    <div class="score-card"><div style="font-size:22px;font-weight:500">${sc.season||0}</div><div style="font-size:11px;color:#888780;margin-top:2px">Season</div><div style="font-size:11px;color:#b4b2a9">of 21</div></div>
-    <div class="score-card"><div style="font-size:22px;font-weight:500">${sc.weekly||0}</div><div style="font-size:11px;color:#888780;margin-top:2px">Weekly</div><div style="font-size:11px;color:#b4b2a9">of 48</div></div>
-    <div class="score-card" style="background:#FBEAF0"><div style="font-size:22px;font-weight:500;color:#3C3489">${sc.total||0}</div><div style="font-size:11px;color:#72243E;margin-top:2px">Total</div><div style="font-size:11px;color:#72243E">of 69</div></div>`;
+    <div class="score-card"><div class="score-val" style="color:var(--cyan)">${sc.season||0}</div><div class="score-lbl">Season</div><div class="score-sub">of 21</div></div>
+    <div class="score-card"><div class="score-val" style="color:var(--lime)">${sc.weekly||0}</div><div class="score-lbl">Weekly</div><div class="score-sub">of 48</div></div>
+    <div class="score-card" style="border:1px solid var(--gold)"><div class="score-val" style="color:var(--gold)">${sc.total||0}</div><div class="score-lbl" style="color:var(--gold)">Total</div><div class="score-sub">of 69</div></div>`;
   const open=getOpenEps();
   const epDiv=document.getElementById('dash-open-eps');
-  if(!open.length){epDiv.innerHTML=`<div class="notice">No open episodes — check back before the next one!</div>`;}
+  if(!open.length){epDiv.innerHTML=`<div class="notice">No open episodes — check back before the next one airs!</div>`;}
   else{const week=WEEKS.find(w=>w.eps.some(e=>open.includes(e)));
-    epDiv.innerHTML=`<div style="font-size:16px;font-weight:500;margin-bottom:8px">${week?.label||'This week'}</div>
+    epDiv.innerHTML=`<div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:8px;color:var(--hot)">${week?.label||'This week'}</div>
       <button class="btn btn-primary" onclick="goDash()">Enter my weekly picks →</button>`;}
   const sp=S.season[ME]||{},sRes=S.results.season||{};
   const sDiv=document.getElementById('dash-season-summary');
-  if(!sp.locked){sDiv.innerHTML=`<div class="divider"></div><div style="font-size:14px;color:#888780;margin-bottom:8px">Season predictions not set yet</div>
-    <button class="btn" onclick="go('s-season')">Set season predictions</button>`;return;}
-  let html=`<div class="divider"></div><div style="font-size:14px;font-weight:500;margin-bottom:0.75rem">Your season predictions</div>`;
+  if(!sp.locked){sDiv.innerHTML=`<div style="height:0.5px;background:linear-gradient(90deg,transparent,#333,transparent);margin:1.25rem 0"></div>
+    <div style="font-size:14px;color:var(--muted);margin-bottom:8px">Season predictions not set yet</div>
+    <button class="btn btn-ghost" onclick="go('s-season')">Set season predictions</button>`;return;}
+  let html=`<div style="height:0.5px;background:linear-gradient(90deg,transparent,#333,transparent);margin:1.25rem 0"></div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:0.75rem">Your season predictions</div>`;
   Object.entries(BR).forEach(([b,data])=>{
     const picks=(sp.adv&&sp.adv[b])||[],actual=(sRes.adv&&sRes.adv[b])||[];
-    html+=`<div style="font-size:12px;color:#888780;margin-bottom:2px"><span class="tag tag-${b}">${data.label}</span> advancing</div>`;
-    html+=picks.map(q=>`<div style="font-size:13px;padding:2px 0">${q}${actual.length?actual.includes(q)?'<span class="pts-pill hit" style="margin-left:4px">+2</span>':'<span class="pts-pill" style="margin-left:4px">miss</span>':''}</div>`).join('');
+    html+=`<div style="font-size:11px;color:var(--muted);margin-bottom:3px;letter-spacing:2px;text-transform:uppercase">${data.label} advancing</div>`;
+    html+=picks.map(q=>`<div style="font-size:14px;padding:2px 0;font-weight:500">${q}${actual.length?actual.includes(q)?'<span class="pts-pill hit" style="margin-left:6px">+2</span>':'<span class="pts-pill" style="margin-left:6px">miss</span>':''}</div>`).join('');
   });
   const top2=sp.top2||[],aTop2=sRes.top2||[];
-  html+=`<div style="font-size:12px;color:#888780;margin:8px 0 2px">Overall top 2</div>`;
-  html+=top2.map(q=>`<div style="font-size:13px;padding:2px 0">${q}${aTop2.length?aTop2.includes(q)?'<span class="pts-pill hit" style="margin-left:4px">+3</span>':'<span class="pts-pill" style="margin-left:4px">miss</span>':''}</div>`).join('');
+  html+=`<div style="font-size:11px;color:var(--muted);margin:10px 0 3px;letter-spacing:2px;text-transform:uppercase">Overall top 2</div>`;
+  html+=top2.map(q=>`<div style="font-size:14px;padding:2px 0;font-weight:500">${q}${aTop2.length?aTop2.includes(q)?'<span class="pts-pill hit" style="margin-left:6px">+3</span>':'<span class="pts-pill" style="margin-left:6px">miss</span>':''}</div>`).join('');
   const wr=sRes.winner;
-  html+=`<div style="font-size:12px;color:#888780;margin:8px 0 2px">Winner pick</div>
-    <div style="font-size:13px;padding:2px 0">${sp.winner||'—'}${wr?wr===sp.winner?'<span class="pts-pill hit" style="margin-left:4px">+5</span>':'<span class="pts-pill" style="margin-left:4px">miss</span>':''}</div>`;
+  html+=`<div style="font-size:11px;color:var(--muted);margin:10px 0 3px;letter-spacing:2px;text-transform:uppercase">Winner pick</div>
+    <div style="font-size:14px;padding:2px 0;font-weight:500">${sp.winner||'—'}${wr?wr===sp.winner?'<span class="pts-pill hit" style="margin-left:6px">+5</span>':'<span class="pts-pill" style="margin-left:6px">miss</span>':''}</div>`;
   sDiv.innerHTML=html;
 }
-window.goDash=()=>{const o=getOpenEps();if(o.length)activeWfEp=o[0];go('s-weekly-form');};
+window.goDash=()=>{weeklyEpQueue=getOpenEps();weeklyEpIdx=0;go('s-weekly-ep');};
 
+// LEADERBOARD
 function renderLeaderboard(){
   const players=Object.keys(S.players);
   const sorted=[...players].sort((a,b)=>(S.scores[b]?.total||0)-(S.scores[a]?.total||0));
   const rc=Object.keys(S.results).filter(e=>e!=='season'&&epHasResults(+e)).length;
   document.getElementById('lb-sub').textContent=`${players.length} players · ${rc} episodes scored`;
   document.getElementById('lb-rows').innerHTML=sorted.length?sorted.map((p,i)=>`
-    <div style="display:flex;align-items:center;padding:9px 0;border-bottom:0.5px solid #dddcd4;gap:8px">
-      <span style="font-size:13px;color:#b4b2a9;min-width:22px">${i+1}</span>
-      <span style="flex:1;font-size:14px">${p}</span>
-      <span style="font-size:11px;color:#888780;margin-right:6px">${S.scores[p]?.season||0}s</span>
-      <span style="font-size:11px;color:#888780;margin-right:8px">${S.scores[p]?.weekly||0}w</span>
-      <span style="font-size:15px;font-weight:500">${S.scores[p]?.total||0}</span>
-    </div>`).join(''):`<p style="font-size:13px;color:#888780">No players yet</p>`;
+    <div class="lb-row">
+      <span class="lb-rank${i<3?' top':''}">${i+1}</span>
+      <span class="lb-name">${p}</span>
+      <span>
+        <div class="lb-sub-pts">${S.scores[p]?.season||0}s · ${S.scores[p]?.weekly||0}w</div>
+        <div class="lb-pts" style="color:${i===0?'var(--gold)':i===1?'var(--cyan)':i===2?'var(--lime)':'var(--text)'}">${S.scores[p]?.total||0}</div>
+      </span>
+    </div>`).join(''):`<p style="font-size:14px;color:var(--muted)">No players yet</p>`;
 }
 
+// COMMISSIONER
 function renderCommissioner(){
   const tabs=document.getElementById('comm-tabs');tabs.innerHTML='';
   for(let ep=1;ep<=12;ep++){
@@ -513,38 +623,39 @@ function renderCommissioner(){
 
 function renderCommContent(){
   const ep=commEp,queens=getQueensForEp(ep),res=S.results[ep]||{winner:null,top:[],bottom:[]};
-  const mkSec=(title,type,cls)=>{
-    let h=`<div class="section-title">${title}</div><div class="card" style="padding:0.75rem 1rem">`;
+  const brKey=getBrKey(ep);
+  const mkSec=(title,type,cls,cardCls)=>{
+    let h=`<div class="section-title">${title}</div><div class="card ${cardCls}" style="padding:0.75rem 1rem">`;
     h+=queens.map(q=>{const b=Object.entries(BR).find(([,d])=>d.queens.includes(q))?.[0];
       const sel=type==='winner'?res.winner===q:(res[type]||[]).includes(q);
-      return`<div class="queen-row"><span class="queen-name">${q}${ep>=10&&b?` <span class="tag tag-${b}" style="font-size:10px">${BR[b].label}</span>`:''}</span>
+      return`<div class="queen-row"><span class="queen-name">${q}${ep>=10&&b?` <span class="tag tag-${b}" style="font-size:9px">${BR[b].label}</span>`:''}</span>
         <button class="pick-btn${sel?' '+cls:''}" onclick="sRes(${ep},'${type}','${q.replace(/'/g,"\\'")}')">
-          ${sel?(type==='winner'?'★ winner':'✓ marked'):'Mark'}</button></div>`;}).join('');
+          ${sel?(type==='winner'?'★ Winner':'✓ Marked'):'Mark'}</button></div>`;}).join('');
     return h+`</div>`;};
-  let html=`<div style="font-size:13px;color:#888780;margin-bottom:1rem">Episode ${ep} · <span class="tag tag-${getBrTag(ep)}">${getBrLabel(ep)}</span></div>`;
-  html+=mkSec('Episode winner','winner','sel-w')+mkSec('Top 2','top','sel')+mkSec('Bottom 2','bottom','sel');
-  html+=`<button class="btn btn-green" onclick="saveEp()">Save + score episode ${ep}</button>
-    <div id="comm-msg" style="font-size:13px;color:#27500A;margin-top:6px;min-height:18px"></div>`;
+  let html=`<div style="font-size:13px;color:var(--muted);margin-bottom:1rem">Episode ${ep} · <span class="tag tag-${brKey==='orange'?'orange':brKey==='pink'?'pink':brKey==='purple'?'purple':'semi'}">${getBrLabel(ep)}</span></div>`;
+  html+=mkSec('Episode winner','winner','sel-w','card-gold')+mkSec('Top 2','top','sel','card-lime')+mkSec('Bottom 2','bottom','sel','');
+  html+=`<button class="btn btn-gold" onclick="saveEp()">Save + score episode ${ep}</button>
+    <div id="comm-msg" style="font-size:13px;color:var(--lime);margin-top:6px;min-height:18px"></div>`;
   const sRes=S.results.season||{adv:{},top2:[],winner:null};
-  html+=`<div style="margin-top:2rem;font-size:16px;font-weight:500;margin-bottom:4px">Season prediction results</div>
-    <div style="font-size:13px;color:#888780;margin-bottom:1rem">Enter once the finale is done</div>`;
+  html+=`<div style="height:0.5px;background:linear-gradient(90deg,transparent,#333,transparent);margin:1.5rem 0"></div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;margin-bottom:4px">Season prediction results</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:1rem">Enter once the finale is done</div>`;
   Object.entries(BR).forEach(([b,data])=>{
     const actual=(sRes.adv&&sRes.adv[b])||[];
-    html+=`<div class="section-title"><span class="tag tag-${b}">${data.label}</span> who advanced?</div><div class="card" style="padding:0.75rem 1rem">`;
+    html+=`<div class="section-title"><span class="tag tag-${b==='orange'?'orange':b==='pink'?'pink':'purple'}" style="margin-right:6px">${data.label}</span>Who advanced?</div><div class="card" style="padding:0.75rem 1rem">`;
     html+=data.queens.map(q=>`<div class="queen-row"><span class="queen-name">${q}</span>
       <button class="pick-btn${actual.includes(q)?' sel':''}" onclick="sAdv('${b}','${q.replace(/'/g,"\\'")}')">
-        ${actual.includes(q)?'✓ advanced':'Mark'}</button></div>`).join('');
-    html+=`</div>`;});
+        ${actual.includes(q)?'✓ Advanced':'Mark'}</button></div>`).join('');html+=`</div>`;});
   const aTop2=sRes.top2||[];
   html+=`<div class="section-title">Actual overall top 2</div><div class="card" style="padding:0.75rem 1rem">`;
   html+=ALL_Q.map(q=>`<div class="queen-row"><span class="queen-name">${q}</span>
     <button class="pick-btn${aTop2.includes(q)?' sel':''}" onclick="sT2('${q.replace(/'/g,"\\'")}')">
-      ${aTop2.includes(q)?'✓ top 2':'Mark'}</button></div>`).join('');
-  html+=`</div><div class="section-title">Actual season winner</div><div class="card" style="padding:0.75rem 1rem">`;
+      ${aTop2.includes(q)?'✓ Top 2':'Mark'}</button></div>`).join('');
+  html+=`</div><div class="section-title">Actual season winner</div><div class="card card-gold" style="padding:0.75rem 1rem">`;
   html+=ALL_Q.map(q=>`<div class="queen-row"><span class="queen-name">${q}</span>
     <button class="pick-btn${sRes.winner===q?' sel-w':''}" onclick="sWin('${q.replace(/'/g,"\\'")}')">
-      ${sRes.winner===q?'★ winner':'Mark'}</button></div>`).join('');
-  html+=`</div><button class="btn btn-green" onclick="scoreSeason()">Score season predictions</button>`;
+      ${sRes.winner===q?'★ Winner':'Mark'}</button></div>`).join('');
+  html+=`</div><button class="btn btn-gold" onclick="scoreSeason()">Score season predictions</button>`;
   document.getElementById('comm-content').innerHTML=html;
 }
 
@@ -599,6 +710,13 @@ window.scoreSeason=async()=>{
     if(sRes.winner&&sp.winner===sRes.winner)pts+=5;
     const w=(S.scores[p]||{}).weekly||0;updates[`scores/${p}`]={season:pts,weekly:w,total:pts+w};});
   await fbUpdate(updates);alert('Season scores updated!');renderCommContent();
+};
+
+window.resetAllData=async()=>{
+  if(!confirm('RESET ALL DATA? This deletes every player, pick, and score permanently. Cannot be undone.'))return;
+  if(!confirm('Are you absolutely sure? ALL data will be wiped.'))return;
+  await remove(ref(db,'as11'));
+  alert('All data reset.');go('s-home');
 };
 </script>
 </body>
