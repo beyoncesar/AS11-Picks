@@ -128,7 +128,18 @@ input::placeholder{color:#444}
     </div>
     <div class="err" id="pin-err" style="text-align:center;min-height:18px"></div>
     <div class="pin-pad">
-      ${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>`<button class="pin-key${k===''?' empty':''}" onclick="pinKey('${k}')">${k}</button>`).join('')}
+      <button class="pin-key" onclick="pinKey('1')">1</button>
+      <button class="pin-key" onclick="pinKey('2')">2</button>
+      <button class="pin-key" onclick="pinKey('3')">3</button>
+      <button class="pin-key" onclick="pinKey('4')">4</button>
+      <button class="pin-key" onclick="pinKey('5')">5</button>
+      <button class="pin-key" onclick="pinKey('6')">6</button>
+      <button class="pin-key" onclick="pinKey('7')">7</button>
+      <button class="pin-key" onclick="pinKey('8')">8</button>
+      <button class="pin-key" onclick="pinKey('9')">9</button>
+      <button class="pin-key empty" style="pointer-events:none;opacity:0"></button>
+      <button class="pin-key" onclick="pinKey('0')">0</button>
+      <button class="pin-key" onclick="pinKey('⌫')">⌫</button>
     </div>
   </div>
   <button class="btn btn-ghost" onclick="go('s-home')" style="margin-top:1rem">← Back</button>
